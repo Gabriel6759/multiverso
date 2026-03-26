@@ -1,0 +1,221 @@
+/* --- Configurações Gerais --- */
+
+:root {
+    --primary: #b30000;    /* Vermelho principal da Teto */
+    --dark: #1a1a1a;       /* Cinza quase preto */
+    --pink-dark: #8a0000;  /* Bordô/rosa escuro */
+    --text-light: #e0e0e0; /* Cinza claro para texto */
+    --bg-body: #2d2d2d;    /* Cor de fundo grafite */
+    --bg-card: #3d3d3d;    /* Fundo de card um pouco mais claro */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+/* --- Cabeçalho e Logo Estilizada (adaptado da Sorveteria) --- */
+header {
+    background-color: var(--dark);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column; /* Alterado para coluna para logo e slogan ficarem empilhados */
+    justify-content: center;
+    align-items: center;
+    border-bottom: 4px solid var(--primary);
+    box-shadow: 0 4px 15px rgba(179, 0, 0, 0.3);
+}
+
+.logo-img {
+    width: 100px; /* Ajustado para o hub */
+    height: auto;
+    margin-bottom: 0.5rem; /* Espaço abaixo da imagem */
+}
+
+.logo-text {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Centraliza o texto do logo */
+    font-family: 'Poiret One', cursive;
+    font-size: 3rem; /* Ajustado para o hub */
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+}
+
+.red-text {
+    color: var(--primary);
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(179, 0, 0, 0.7);
+}
+
+.slogan {
+    font-size: 1.2rem; /* Ajustado para o hub */
+    color: #888;
+    font-style: italic;
+}
+
+/* --- Seções e Container --- */
+.container {
+    padding: 4rem 10%;
+    text-align: center;
+    max-width: 1200px; /* Limita a largura para melhor leitura */
+    margin: 4rem auto; /* Centraliza e adiciona margem */
+}
+
+h2 {
+    font-family: 'Poiret One', cursive;
+    color: var(--primary);
+    font-size: 2.8rem;
+    margin-bottom: 2.5rem;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--bg-card);
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+/* --- Hub Grid e Cards --- */
+.hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 3rem;
+}
+
+.hub-card {
+    background: var(--bg-card);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    border: 1px solid #4a4a4a;
+    text-decoration: none; /* Remove sublinhado do link */
+    color: var(--text-light); /* Cor do texto padrão */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.hub-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(179, 0, 0, 0.4);
+    border-color: var(--primary);
+}
+
+.hub-card img {
+    width: 100%;
+    max-width: 250px; /* Limita o tamanho da imagem */
+    height: 180px; /* Altura fixa para uniformidade */
+    object-fit: cover;
+    border-radius: 10px;
+    border: 3px solid var(--primary);
+    margin-bottom: 1rem;
+    transition: border-color 0.3s;
+}
+
+.hub-card:hover img {
+    border-color: var(--pink-dark);
+}
+
+.hub-card h3 {
+    color: var(--primary);
+    font-family: 'Poiret One', cursive;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.hub-card p {
+    font-size: 1rem;
+    color: #ccc;
+}
+
+/* --- Rodapé (adaptado da Sorveteria) --- */
+footer {
+    background-color: var(--dark);
+    color: #888;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+    border-top: 2px solid var(--bg-card);
+}
+
+.redes-sociais {
+    margin-top: 15px;
+}
+
+.redes-sociais a {
+    color: var(--primary);
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.redes-sociais a:hover {
+    color: white;
+}
+
+/* --- Responsividade --- */
+@media (max-width: 768px) {
+    header {
+        padding: 1rem;
+    }
+
+    .logo-img {
+        width: 80px;
+    }
+
+    .logo-text {
+        font-size: 2.2rem;
+    }
+
+    .slogan {
+        font-size: 1rem;
+    }
+
+    .container {
+        padding: 2rem 5%;
+        margin: 2rem auto;
+    }
+
+    h2 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .hub-grid {
+        grid-template-columns: 1fr; /* Uma coluna no mobile */
+        gap: 20px;
+    }
+
+    .hub-card {
+        padding: 20px;
+    }
+
+    .hub-card img {
+        max-width: 200px;
+        height: 150px;
+    }
+
+    .hub-card h3 {
+        font-size: 1.5rem;
+    }
+
+    .redes-sociais a {
+        margin: 0 8px;
+        font-size: 0.9rem;
+    }
+}
